@@ -168,6 +168,8 @@ jobs:
 
       - name: Build site
         working-directory: site
+        env:
+          HUGO_CACHES_IMAGES_DIR: ':cacheDir/images/${{ github.event.repository.name }}'
         run: |
           hugo --minify --gc \
             --baseURL "${{ inputs.base-url-prefix }}/${{ github.event.repository.name }}/"
