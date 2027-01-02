@@ -135,6 +135,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PORTAL_GH_TOKEN }}
         run: npm run fetch-ledger --if-present
+      - name: Fetch the Bible study handouts
+        # Reads the handout sources from the book repos named in
+        # src/data/studies.yaml and converts them into src/content/studies/,
+        # which is gitignored: the book repos stay the only copy. Failure is
+        # non-fatal; /studies/ then says that no handouts were read.
+        env:
+          GH_TOKEN: ${{ secrets.PORTAL_GH_TOKEN }}
+          STUDIES_SOURCE: github
+        run: npm run fetch-studies --if-present
 
       - name: Build
         env:
